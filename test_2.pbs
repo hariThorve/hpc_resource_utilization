@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N Sim_Job_01
+#PBS -l nodes=1:ppn=4       # Request 1 node and 4 processors
+#PBS -l mem=4gb             # Request 4GB of RAM
+#PBS -l walltime=00:10:00   # Request 10 minutes of run time
+#PBS -q batch               # Submit to the 'batch' queue
+
+# Move to the submission directory
+cd $PBS_O_WORKDIR
+
+echo "Job $PBS_JOBID started at: $(date)"
+echo "Requested Resources: 4 CPUs, 4GB RAM, 10m Walltime"
+
+# Your 'heavy' simulation code goes here
+sleep 5
+
+echo "Job finished at: $(date)"

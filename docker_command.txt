@@ -1,0 +1,1 @@
+docker run -it --rm -v $(pwd):/app lpbs_image:v1 /bin/bash

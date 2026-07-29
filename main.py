@@ -184,8 +184,6 @@ class JobHandler(FileSystemEventHandler):
             f"predicted memory used = {format_memory_kb(predicted_used_memory_kb)}"
         )
         
-        
-        # Check for a "requirement" in the file
         # if "nodes=100" in content:
         #     print("ALERT: ML Model predicts this job is requesting TOO MANY resources!")
         #     print("Action: Blocking submission and alerting user via LPBS.")

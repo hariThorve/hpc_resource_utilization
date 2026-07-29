@@ -1,0 +1,38 @@
+#!/bin/bash
+#PBS -N Sim_Job_05
+#PBS -o Sim_Job_01.o5
+#PBS -e Sim_Job_01.e5
+#PBS -l nodes=1:ppn=4
+#PBS -l mem=4gb
+#PBS -l walltime=00:10:00
+#PBS -q batch
+
+# Move to the submission directory
+cd $PBS_O_WORKDIR
+
+start_time=$(date +%s)
+echo "Job $PBS_JOBID started at: $(date)"
+echo "Requested Resources: 4 CPUs, 4GB RAM, 10m Walltime"
+
+echo "Fibonacci series output:"
+# Print first 10 Fibonacci numbers
+first=0
+second=1
+count=10
+for (( i=1; i<=count; i++ )); do
+  echo -n "$first"
+  if [ $i -lt $count ]; then
+    echo -n ", "
+  fi
+  next=$((first + second))
+  first=$second
+  second=$next
+done
+
+echo
+
+end_time=$(date +%s)
+elapsed=$((end_time - start_time))
+
+echo "Job finished at: $(date)"
+echo "Total execution time: ${elapsed}s"
